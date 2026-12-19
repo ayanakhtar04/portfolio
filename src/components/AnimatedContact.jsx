@@ -194,7 +194,7 @@ export const AnimatedContact = () => {
       body: JSON.stringify({
         access_key: site.contactFormKey,
         subject: `Portfolio: ${subjectOf(f)}`,
-        from_name: 'ayanakhtar.dev contact form',
+        from_name: 'Portfolio contact form',
         replyto: f.email,
         name: f.name,
         email: f.email,

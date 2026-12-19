@@ -1,7 +1,7 @@
 // One place for everything the build writes into <head>, the sitemap, the
 // structured data and the share image. Change SITE_URL when the real domain
 // is live; every absolute URL is derived from it.
-export const SITE_URL = 'https://ayanakhtar.dev';
+export const SITE_URL = 'https://portfolio-exgmiiao.onslate.in';
 
 export const site = {
   url: SITE_URL,
