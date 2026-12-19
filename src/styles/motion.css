@@ -517,7 +517,7 @@ section[data-build="pending"] .build-caret { visibility: hidden; }
 
 /* Heading: wipes in left to right; a two-glyph cursor rides the edge. */
 .section-build main section h2 { position: relative; }
-h2[data-wipe] { animation: build-wipe 1150ms var(--ease-liquid) backwards; }
+h2[data-wipe] { animation: build-wipe 750ms var(--ease-liquid) backwards; }
 @keyframes build-wipe { from { clip-path: inset(-20% 100% -20% 0); } to { clip-path: inset(-20% 0 -20% 0); } }
 .build-caret-glyph {
   position: absolute;
@@ -528,7 +528,7 @@ h2[data-wipe] { animation: build-wipe 1150ms var(--ease-liquid) backwards; }
   color: var(--accent-primary);
   pointer-events: none;
   transform: translate(var(--x0, 0), -50%);
-  animation: build-caret 1150ms var(--ease-liquid) forwards;
+  animation: build-caret 750ms var(--ease-liquid) forwards;
   will-change: transform;
 }
 @keyframes build-caret {

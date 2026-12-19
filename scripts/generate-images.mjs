@@ -29,7 +29,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" vi
   <text x="112" y="196" font-family="${MONO}" font-size="30" fill="${C.cyan}">$ <tspan fill="${C.ink}">whoami</tspan></text>
   <text x="108" y="306" font-family="${SANS}" font-size="104" font-weight="800" letter-spacing="-3" fill="${C.ink}">${esc(site.name)}</text>
   <text x="112" y="380" font-family="${SANS}" font-size="50" font-weight="700" fill="${C.cyan}">${esc(site.jobTitle)}</text>
-  <text x="112" y="444" font-family="${SANS}" font-size="32" fill="${C.muted}">AWS · Terraform · Docker · CI/CD · ECS &amp; Fargate</text>
+  <text x="112" y="444" font-family="${SANS}" font-size="32" fill="${C.muted}">AWS · Terraform · Docker · CI/CD · Linux</text>
   <rect x="112" y="478" width="292" height="56" rx="28" fill="${C.lime}"/>
   <circle cx="146" cy="506" r="9" fill="${C.onLime}"/>
   <text x="168" y="517" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.onLime}">Open to Work</text>

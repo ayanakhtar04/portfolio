@@ -84,9 +84,23 @@ export const initWorkspaces = (root) => {
     return Math.max(1, Math.min(2.4, Math.round(s * 100) / 100));
   };
 
+  // On phones the on-screen keyboard shrinks the viewport while a field has
+  // focus. Re-deriving the scroll lengths from that height would move every
+  // scene's start and throw the reader into another scene, so a height change
+  // with the same width while typing keeps the last height.
+  let lastW = 0;
+  let lastH = 0;
+  const typing = () => document.activeElement?.matches?.('input, textarea, select, [contenteditable="true"]');
+  const stableHeight = () => {
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    if (!(lastH && w === lastW && typing())) { lastW = w; lastH = h; }
+    return lastH;
+  };
+
   const measure = () => {
     document.documentElement.style.setProperty('--ui-scale', String(uiScale()));
-    const vh = window.innerHeight;
+    const vh = stableHeight();
     T = Math.round(vh * 0.75);
     D = Math.round(vh * 0.22);
     B = Math.round(vh * 0.5);
@@ -200,11 +214,15 @@ export const initWorkspaces = (root) => {
   const paint = () => {
     const { i, t, local } = locate(display);
     const e = easeInOut(t);
+    // The scene that takes clicks: the outgoing one until the incoming one is
+    // the more visible of the two (their opacities cross at e ≈ 0.457).
+    const live = t > 0 && clamp01((e - 0.12) / 0.88) > 1 - clamp01(e * 1.35) ? i + 1 : i;
     scenes.forEach((s, k) => {
       const isOut = k === i;
       const isIn = k === i + 1 && t > 0;
       const on = isOut || isIn;
       s.el.classList.toggle('is-on', on);
+      s.el.classList.toggle('is-live', k === live);
       if (!on) {
         // Parked far off-stage, so observers see it as gone; it keeps the end
         // state of the side it was left on.
@@ -294,7 +312,7 @@ export const initWorkspaces = (root) => {
   // Keyboard focus landing in a hidden scene brings it on stage.
   const onFocus = (e) => {
     const sceneEl = e.target.closest?.('.ws-scene');
-    if (sceneEl && !sceneEl.classList.contains('is-on')) go(e.target);
+    if (sceneEl && !sceneEl.classList.contains('is-live')) go(e.target);
   };
 
   measure();

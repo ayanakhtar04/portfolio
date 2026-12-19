@@ -15,13 +15,13 @@ export const AnimatedPipeline = () => {
       logs: [
         '[done] Bachelor of Computer Applications · CGPA 7.0/10',
         '[done] The subjects I enjoyed most: cloud computing, operating systems and computer networks',
-        '[done] Red Hat Linux Fundamentals (RH104) in 2024, Oracle Cloud Infrastructure Foundations in 2025'
+        '[done] Red Hat RH104 Linux course (attended) in 2024, Oracle Cloud Infrastructure Foundations in 2025'
       ]
     },
     test: {
       name: 'First job',
       meta: 'Websenor · 2026',
-      title: 'QA Intern at Websenor · May – Jun 2026',
+      title: 'Quality Assurance Engineer (Intern) at Websenor · May – Jun 2026',
       logs: [
         '[done] Logged 50+ bugs, each with clear steps to reproduce and a severity',
         '[done] Re-tested fixes on staging and production across 3 release cycles',
@@ -31,22 +31,22 @@ export const AnimatedPipeline = () => {
     build: {
       name: 'Web & cloud job',
       meta: 'Brandskey · Jun–Oct 2026',
-      title: 'Web Developer & Cloud Engineer at Brandskey Creative Studio · Jun – Oct 2026',
+      title: 'Cloud Engineer & Web Developer at Brandskey Creative Studio · Jun – Oct 2026',
       logs: [
-        '[done] Moved our releases to GitHub Actions: from about 20 minutes by hand to under 3',
-        '[done] Hosted every client site on AWS (S3, CloudFront, Route 53) with HTTPS; no client reported an outage',
-        '[done] Pages loaded about 40% faster after I added CloudFront caching, compression and lazy loading',
-        '[done] 8 repos on a pull-request workflow · 5 React apps shipped'
+        '[done] Planned the move from local hard drives to Amazon S3: Standard for active files, Standard-IA for occasional ones, Glacier for archives, with lifecycle rules',
+        '[done] Gave the team secure, shared access to company files from anywhere, replacing drives that were a single point of failure',
+        '[done] Fixed a client site whose page routes were broken in production, and repaired its failing CI/CD pipeline',
+        '[done] Built client sites in React, and on WordPress and Shopify (custom Liquid templates and sections)'
       ]
     },
     deploy: {
       name: 'Side projects',
-      meta: '7 on GitHub',
+      meta: '8 on GitHub',
       title: 'Side projects and certifications',
       logs: [
-        '[done] 7 cloud and DevOps projects, most with their code and a write-up on GitHub',
-        '[done] AWS courses on Coursera: DevOps on AWS, and AWS Cloud Technical Essentials (2025)',
-        '[now] Studying for AWS Certified Solutions Architect – Associate, aiming to pass in 2026'
+        '[done] 8 cloud and DevOps projects, most with their code and a write-up on GitHub',
+        '[done] Oracle Cloud Infrastructure Foundations Associate (2025)',
+        '[done] AWS courses on Coursera: DevOps on AWS, and AWS Cloud Technical Essentials (2025)'
       ]
     },
     monitor: {
@@ -54,15 +54,15 @@ export const AnimatedPipeline = () => {
       meta: 'Open to work',
       title: 'Next: a full-time DevOps or cloud role',
       logs: [
-        '[next] Looking for a DevOps Engineer, Cloud Engineer (AWS), Junior SRE or Platform Engineer role',
+        '[next] Looking for a junior Cloud Engineer or DevOps Engineer role',
         '[next] Remote, hybrid or on-site · based in Udaipur, India',
-        '[next] Can join immediately · English (professional), Hindi (native)'
+        '[next] Available immediately · English (professional), Hindi (native)'
       ]
     }
   };
 
-  // Final states: degree, internship and Brandskey done, AWS cert in progress, next role queued.
-  const finalStatus = { learn: 'passed', test: 'passed', build: 'passed', deploy: 'running', monitor: 'pending' };
+  // Final states: degree, internship, Brandskey and projects done, next role queued.
+  const finalStatus = { learn: 'passed', test: 'passed', build: 'passed', deploy: 'passed', monitor: 'pending' };
   const keys = Object.keys(stages);
   const reduced = useReducedMotion();
   // Starts finished (the build-time HTML shows it, and hydration must match);
@@ -126,7 +126,7 @@ export const AnimatedPipeline = () => {
       {/* The story in plain words */}
       <div className="surface-card rounded-xl p-6 sm:p-7" data-reveal>
         <p className="text-base sm:text-lg leading-relaxed max-w-[72ch]" style={{ color: 'var(--text-primary)' }}>
-          I studied Computer Applications in Udaipur. My first job was a QA internship at Websenor, and hunting bugs taught me how releases go wrong. After that I was a Web Developer &amp; Cloud Engineer at Brandskey Creative Studio: I built React sites, hosted them on AWS, and swapped our 20-minute manual release for a pipeline that took under 3. Now I&rsquo;m building cloud projects (seven so far, most of them on GitHub), studying for the AWS Solutions Architect exam, and looking for my next role.
+          I studied Computer Applications in Udaipur. My first job was a QA engineering internship at Websenor, and hunting bugs taught me how releases go wrong. Then I joined Brandskey Creative Studio as a Cloud Engineer &amp; Web Developer: I planned the company&rsquo;s move from hard drives to Amazon S3, fixed a client&rsquo;s broken production site and CI/CD pipeline, and built client sites in React, WordPress and Shopify. Now I&rsquo;m building cloud projects (eight so far, most of them on GitHub) and looking for a junior Cloud or DevOps role.
         </p>
       </div>
 

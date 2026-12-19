@@ -15,6 +15,8 @@ const buildCommands = (state) => ({
       'Available commands:',
       '  whoami     who is behind this portfolio',
       '  now        what I am up to at the moment',
+      '  experience where I have worked, with results',
+      '  deploy     run the pipeline that checks this site',
       '  skills     kubectl get pods -n skills',
       '  projects   list my projects',
       '  contact    how to reach me',
@@ -22,15 +24,38 @@ const buildCommands = (state) => ({
     ],
   }),
   whoami: () => ({
-    lines: [`${state.name}`, 'DevOps & Cloud Engineer · Udaipur, India', 'Previously Web Developer & Cloud Engineer at Brandskey Creative Studio'],
+    lines: [`${state.name}`, 'Junior Cloud & DevOps Engineer · Udaipur, India', 'Previously Cloud Engineer & Web Developer at Brandskey Creative Studio'],
   }),
   now: () => ({
     lines: [
       `${pad('building', 12)}cloud projects with Terraform, Docker and ECS`,
-      `${pad('studying', 12)}AWS Solutions Architect – Associate`,
       `${pad('learning', 12)}Kubernetes`,
-      `${pad('looking', 12)}for a DevOps, cloud, SRE or platform role`,
+      `${pad('looking', 12)}for a junior Cloud Engineer or DevOps Engineer role`,
       `${pad('available', 12)}immediately · remote, hybrid or on-site`,
+    ],
+  }),
+  experience: () => ({
+    lines: [
+      'Brandskey Creative Studio · Cloud Engineer & Web Developer · Jun–Oct 2026',
+      '  planned the move from hard drives to Amazon S3 (Standard, Standard-IA, Glacier)',
+      '  fixed a client site broken in production and its failing CI/CD pipeline',
+      '  built client sites in React, WordPress and Shopify',
+      'Websenor · Quality Assurance Engineer (Intern) · May–Jun 2026',
+      '  50+ bugs logged · fixes re-tested across 3 release cycles',
+    ],
+    go: 'pipeline',
+  }),
+  // The real checks from .github/workflows/ci.yml, printed one at a time.
+  deploy: () => ({
+    stream: true,
+    lines: [
+      '[1/6] npm ci                      ok',
+      '[2/6] eslint src                  ok',
+      '[3/6] vite build + pre-render     ok',
+      '[4/6] html-validate               ok',
+      '[5/6] lychee link check           ok',
+      '[6/6] lighthouse (all scores 90+) ok',
+      'This is the pipeline every change to this site passes before it goes live.',
     ],
   }),
   skills: () => ({
@@ -60,6 +85,8 @@ export const HeroTerminal = ({ ready }) => {
   const outputRef = useRef(null);
   const inputRef = useRef(null);
   const recall = useRef({ list: [], idx: -1 });
+  const streamTimers = useRef([]);
+  useEffect(() => () => streamTimers.current.forEach(clearTimeout), []);
 
   // Intro: type `$ whoami`, print the answer, then hand over the prompt.
   useEffect(() => {
@@ -96,9 +123,21 @@ export const HeroTerminal = ({ ready }) => {
     const cmd = raw.trim();
     if (!cmd) return;
     recall.current = { list: [...recall.current.list, cmd], idx: -1 };
+    streamTimers.current.forEach(clearTimeout);
+    streamTimers.current = [];
     if (cmd === 'clear') { setHistory([]); return; }
     const handler = buildCommands(state)[cmd.toLowerCase()];
     const result = handler ? handler() : { lines: [`command not found: ${cmd}. Try "help".`] };
+    if (result.stream && !reduced) {
+      // Print the lines one by one, like a job log.
+      setHistory((h) => [...h, { cmd, lines: [] }]);
+      result.lines.forEach((line, k) => {
+        streamTimers.current.push(setTimeout(() => {
+          setHistory((h) => (h.length ? [...h.slice(0, -1), { ...h[h.length - 1], lines: [...h[h.length - 1].lines, line] }] : h));
+        }, 320 * (k + 1)));
+      });
+      return;
+    }
     setHistory((h) => [...h, { cmd, lines: result.lines }]);
     if (result.go) setTimeout(() => scrollToId(result.go), 450);
   };
@@ -162,7 +201,7 @@ export const HeroTerminal = ({ ready }) => {
           />
         </label>
         <div className="flex flex-wrap items-center gap-1.5">
-          {['help', 'now', 'skills', 'projects', 'contact'].map((cmd) => (
+          {['help', 'now', 'experience', 'deploy', 'projects', 'contact'].map((cmd) => (
             <button
               key={cmd}
               type="button"

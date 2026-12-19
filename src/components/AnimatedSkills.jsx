@@ -13,6 +13,7 @@ const ICONS = {
   'linux-networking': <><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M7 9l3 3-3 3M13 15h4" /></>,
   security: <><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><path d="M9 12l2 2 4-4" /></>,
   'tools-languages': <path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z" />,
+  monitoring: <><path d="M3 12h4l3-7 4 14 3-7h4" /></>,
   kubernetes: <><circle cx="12" cy="12" r="3" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8" /></>,
 };
 
@@ -65,11 +66,11 @@ export const AnimatedSkills = () => (
       <div>
         <h2 id="skills-heading" className="sec-title">What I work with</h2>
         <p className="sec-lede">
-          AWS, CI/CD, Terraform, Docker, Linux and security. Each area shows where I have actually used it: in my job at Brandskey or in a project on GitHub.
+          AWS, CI/CD, Terraform, Docker, Linux, security and monitoring. Each area shows where I have actually used it: in my job at Brandskey or in a project on GitHub.
         </p>
       </div>
       <dl className="flex gap-7">
-        {[[skills.length, 'skill areas'], [toolCount, 'tools'], [7, 'projects']].map(([n, label]) => (
+        {[[skills.length, 'skill areas'], [toolCount, 'tools'], [8, 'projects']].map(([n, label]) => (
           <div key={label}>
             <dt className="sr-only">{label}</dt>
             <dd className="text-3xl font-bold accent-text leading-none tabular-nums">{n}</dd>

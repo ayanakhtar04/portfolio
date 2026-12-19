@@ -508,7 +508,11 @@ html:not(.ws-mode) .ws-scene + .ws-scene { margin-top: 6rem; }
   transform-origin: 50% 45%;
 }
 .ws-mode .ws-scene.is-on { will-change: transform, opacity; }
-.ws-mode .ws-scene.is-on { visibility: visible; pointer-events: auto; }
+/* Two scenes are on stage during a change; only the one you mostly see
+   (is-live) takes clicks, so an invisible incoming scene never sits over
+   the visible one and swallows them. */
+.ws-mode .ws-scene.is-on { visibility: visible; }
+.ws-mode .ws-scene.is-live { pointer-events: auto; }
 .ws-mode .ws-window { height: 100%; max-width: 80rem; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 640px) { .ws-mode .ws-window { padding: 0 24px; } }
 @media (min-width: 1024px) { .ws-mode .ws-window { padding: 0 32px; } }
@@ -640,7 +644,7 @@ html:not(.ws-mode) .deck-stage { gap: 20px; }
   pointer-events: none;
 }
 .ws-mode .ws-scene.is-on .deck-card { will-change: transform, opacity; }
-.ws-mode .deck-card.is-front { pointer-events: auto; }
+.ws-mode .ws-scene.is-live .deck-card.is-front { pointer-events: auto; }
 .ws-mode .deck-card > :first-child { height: 100%; }
 .deck-dim { display: none; }
 .ws-mode .deck-dim {
@@ -1012,3 +1016,73 @@ html.light .ws-dot[aria-current]::before { background: var(--accent-primary); }
 /* Without the stage (reduced motion) the deck index is hidden, so the cards
    take the full width instead of the index column. */
 html:not(.ws-mode) .deck { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- Project case-study cards ---------- */
+.project-top { display: grid; gap: 16px 32px; }
+@media (min-width: 900px) { .project-top { grid-template-columns: minmax(0, 1fr) 220px; align-items: start; } }
+.project-result { display: flex; flex-direction: column; gap: 6px; }
+@media (min-width: 900px) { .project-result { text-align: right; align-items: flex-end; } }
+.project-result-value { font-size: clamp(2.25rem, 1.6rem + 2vw, 3.25rem); font-weight: 800; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
+.project-result-label { font-size: 14px; line-height: 1.4; color: var(--text-secondary); max-width: 22ch; }
+
+.project-facts { display: grid; gap: 14px 32px; font-size: 15px; line-height: 1.55; color: var(--text-secondary); }
+@media (min-width: 900px) { .project-facts { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+.project-facts dt { font-size: 14px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+
+/* Flow: nodes joined by links, a packet running along each link in turn. */
+.flow { display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; padding: 14px 16px; border-radius: 12px; background: var(--bg-base); font-size: 13px; }
+.flow li { display: flex; align-items: center; }
+.flow-node { padding: 7px 12px; border-radius: 8px; background: var(--bg-surface); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--text-primary); white-space: nowrap; }
+.flow li:last-child .flow-node { box-shadow: inset 0 0 0 1px var(--accent-primary); color: var(--accent-primary); }
+.flow-link { position: relative; width: clamp(18px, 3.2vw, 52px); height: 2px; background: var(--border-subtle); }
+.flow-link::after {
+  content: ''; position: absolute; left: -3px; top: -2px; width: 100%; height: 6px;
+  background: radial-gradient(circle at 3px 3px, var(--accent-primary) 3px, transparent 3.5px) no-repeat;
+  animation: flow-packet 2.4s linear infinite;
+  animation-delay: calc(var(--k) * 0.5s - 2.4s);
+}
+@keyframes flow-packet {
+  0% { transform: translateX(0); opacity: 0; }
+  8%, 30% { opacity: 1; }
+  38%, 100% { transform: translateX(100%); opacity: 0; }
+}
+[data-offscreen] .flow-link::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .flow-link::after { animation: none; opacity: 0; } }
+
+/* Hero proof strip */
+.hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; padding-top: 4px; }
+@media (min-width: 640px) { .hero-stats { grid-template-columns: repeat(4, auto); justify-content: start; gap: 12px 32px; } }
+.hero-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; }
+.hero-stats dd { font-size: clamp(1.375rem, 1.1rem + 0.9vw, 1.875rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; color: var(--accent-primary); white-space: nowrap; }
+.hero-stats dt { font-size: 13px; line-height: 1.35; color: var(--text-secondary); max-width: 16ch; }
+.hero-load + .hero-links { margin-top: 16px; }
+
+/* Phones: the card must fit the stage, so it keeps the figure, the flow and
+   what I did; the problem statement and the tool chips are left to desktop. */
+@media (max-width: 899px) {
+  .project-card { gap: 14px; }
+  .project-result { flex-direction: row; align-items: baseline; gap: 10px; }
+  .project-result-value { font-size: 1.75rem; }
+  .project-result-label { max-width: none; }
+  .project-facts > div:first-child, .project-card ul[aria-label="Built with"] { display: none; }
+  .project-facts dt { display: none; }
+  .flow { padding: 10px 12px; font-size: 12px; }
+  .flow-node { padding: 5px 9px; }
+  .flow-link { width: 14px; }
+}
+
+/* Contact: the address itself is a link. */
+.contact-direct-link { color: var(--text-primary); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color 150ms ease, text-decoration-color 150ms ease; }
+.contact-direct-link:hover, .contact-direct-link:focus-visible { color: var(--accent-primary); text-decoration-color: currentColor; }
+
+/* Contact: result of sending the form. */
+.contact-result.is-ok { background: color-mix(in srgb, var(--status-ok) 12%, transparent); border: 1px solid color-mix(in srgb, var(--status-ok) 40%, transparent); }
+.contact-result.is-err { background: color-mix(in srgb, var(--status-err) 12%, transparent); border: 1px solid color-mix(in srgb, var(--status-err) 40%, transparent); }
+.contact-result-link { color: var(--accent-primary); text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+
+/* Contact: hCaptcha beside the send button; the box keeps its space so
+   nothing jumps when the widget loads. */
+.contact-submit-row { display: flex; flex-direction: column; gap: 12px; }
+@media (min-width: 640px) { .contact-submit-row { flex-direction: row; align-items: center; } .contact-submit-row > .btn { flex: 1; width: auto; } }
+.contact-captcha { width: 303px; max-width: 100%; min-height: 78px; display: flex; align-items: center; justify-content: center; }
+.contact-captcha-hint { width: 100%; min-height: 78px; display: flex; align-items: center; justify-content: center; padding: 0 12px; border: 1px dashed var(--border-subtle, rgba(255,255,255,0.15)); border-radius: 6px; font-size: 13px; color: var(--text-muted); text-align: center; }

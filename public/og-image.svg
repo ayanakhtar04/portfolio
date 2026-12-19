@@ -10,8 +10,8 @@
   <circle cx="156" cy="104" r="8" fill="#10b981" fill-opacity="0.85"/>
   <text x="112" y="196" font-family="Consolas, 'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="30" fill="#22d3ee">$ <tspan fill="#eef2ff">whoami</tspan></text>
   <text x="108" y="306" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="104" font-weight="800" letter-spacing="-3" fill="#eef2ff">Ayan Akhtar</text>
-  <text x="112" y="380" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="700" fill="#22d3ee">DevOps &amp; Cloud Engineer</text>
-  <text x="112" y="444" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="32" fill="#aeb8d6">AWS · Terraform · Docker · CI/CD · ECS &amp; Fargate</text>
+  <text x="112" y="380" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="50" font-weight="700" fill="#22d3ee">Junior Cloud &amp; DevOps Engineer</text>
+  <text x="112" y="444" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="32" fill="#aeb8d6">AWS · Terraform · Docker · CI/CD · Linux</text>
   <rect x="112" y="478" width="292" height="56" rx="28" fill="#bef264"/>
   <circle cx="146" cy="506" r="9" fill="#0a1200"/>
   <text x="168" y="517" font-family="'Segoe UI', 'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="30" font-weight="700" fill="#0a1200">Open to Work</text>

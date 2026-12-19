@@ -88,7 +88,7 @@ const notFound = `<!DOCTYPE html>
     <main>
       <p class="code">$ curl ${new URL(site.url).host}/this-page<br>404 Not Found</p>
       <h1>This page doesn&rsquo;t exist.</h1>
-      <p>The link may be old or mistyped. Everything about my work as a DevOps &amp; Cloud Engineer is on the home page.</p>
+      <p>The link may be old or mistyped. Everything about my work as a Junior Cloud &amp; DevOps Engineer is on the home page.</p>
       <a class="btn" href="/">Go to the home page</a>
     </main>
   </body>

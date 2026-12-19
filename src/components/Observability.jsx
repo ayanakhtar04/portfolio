@@ -1,23 +1,22 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useInViewOnce, useReducedMotion } from '../motion/motion';
 
-// What I do, each backed by one real result: from my job at Brandskey
-// Creative Studio (see the résumé) or from a project on GitHub.
-// `before`/`after` draw a comparison bar; otherwise `note` explains the figure.
+// What I do, each backed by real work: my job at Brandskey Creative Studio
+// (see the résumé) or a project on GitHub. A card shows a figure only when
+// there is one to show; `note` says what it means.
 const SERVICES = [
   {
-    title: 'Automate releases',
-    text: 'CI/CD pipelines in GitHub Actions and Jenkins that test, build and ship every push, so nobody deploys by hand.',
+    title: 'Move storage to the cloud',
+    text: 'Plan the move from local drives to Amazon S3: sort files by how often they are used and put each where it costs least.',
     source: 'At Brandskey',
-    value: 3, unit: 'min',
-    before: 20, after: 3, beforeLabel: 'By hand: about 20 min', afterLabel: 'GitHub Actions: under 3 min',
+    value: 3, unit: 'storage tiers',
+    note: 'S3 Standard for active files, Standard-IA for occasional ones and Glacier for archives, with lifecycle rules moving files down as they age.',
   },
   {
-    title: 'Run fast sites on AWS',
-    text: 'Hosting on S3, CloudFront and Route 53 with HTTPS, caching and compression set up properly.',
+    title: 'Fix broken deploys',
+    text: 'Find why a live site or a pipeline is failing, fix the cause and get releases going again.',
     source: 'At Brandskey',
-    value: 40, unit: '% faster',
-    before: 100, after: 60, beforeLabel: 'Before caching', afterLabel: 'With CloudFront caching',
+    note: 'A client’s live site had broken page routes in production and a failing CI/CD pipeline. I fixed both.',
   },
   {
     title: 'Write infrastructure as code',
@@ -28,10 +27,10 @@ const SERVICES = [
   },
   {
     title: 'Ship containers',
-    text: 'Small Docker images deployed to Amazon ECS and AWS Fargate with rolling updates that keep traffic flowing.',
-    source: 'In DockerDeploy',
-    value: 60, unit: '% smaller',
-    before: 100, after: 40, beforeLabel: 'Single-stage image', afterLabel: 'Multi-stage image',
+    text: 'Docker images built and tested in GitHub Actions, pushed to Amazon ECR and rolled out to ECS on Fargate.',
+    source: 'In FargateFlow',
+    value: 4, unit: 'tests per deploy',
+    note: 'Jest and supertest checks run against a real PostgreSQL container, and only a passing commit on main is deployed.',
   },
 ];
 
@@ -61,20 +60,6 @@ const CountUp = ({ to, run }) => {
   return <>{Math.round(val)}</>;
 };
 
-// Before/after bars on one scale, so the drop reads at a glance.
-const Compare = ({ before, after, beforeLabel, afterLabel }) => (
-  <div className="space-y-2 text-sm" style={{ color: 'var(--text-secondary)' }}>
-    {[[before, beforeLabel, 'var(--text-muted)'], [after, afterLabel, 'var(--status-ok)']].map(([v, label, color]) => (
-      <div key={label}>
-        <div className="h-1.5 rounded-full overflow-clip" style={{ backgroundColor: 'var(--bg-base)' }}>
-          <div className="obs-bar h-full rounded-full" style={{ '--p': v / before, backgroundColor: color }} />
-        </div>
-        <div className="mt-1">{label}</div>
-      </div>
-    ))}
-  </div>
-);
-
 export const Observability = () => {
   const ref = useRef(null);
   const inView = useInViewOnce(ref);
@@ -84,7 +69,7 @@ export const Observability = () => {
     <section ref={ref} id="observability" aria-labelledby="obs-heading" className={`space-y-6 ${inView ? 'is-drawn' : ''}`} data-anim-scope>
       <div className="sec-head">
         <h2 id="obs-heading" className="sec-title">What I do</h2>
-        <p className="sec-lede">The work I&rsquo;m best at, each with a real result from my job at Brandskey or one of my projects.</p>
+        <p className="sec-lede">The work I&rsquo;m best at, each backed by my work at Brandskey or one of my projects.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" data-stagger>
@@ -96,13 +81,13 @@ export const Observability = () => {
             </div>
             <div className="mt-auto space-y-3">
               <div className="text-sm font-medium" style={{ color: 'var(--accent-primary)' }}>{s.source}</div>
-              <div className="font-bold text-5xl tracking-tight tabular-nums leading-none">
-                <CountUp to={s.value} run={inView} />
-                <span className="text-base font-medium ml-1.5 tracking-normal" style={{ color: 'var(--text-secondary)' }}>{s.unit}</span>
-              </div>
-              {s.before
-                ? <Compare before={s.before} after={s.after} beforeLabel={s.beforeLabel} afterLabel={s.afterLabel} />
-                : <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{s.note}</p>}
+              {s.value != null && (
+                <div className="font-bold text-5xl tracking-tight tabular-nums leading-none">
+                  <CountUp to={s.value} run={inView} />
+                  <span className="text-base font-medium ml-1.5 tracking-normal" style={{ color: 'var(--text-secondary)' }}>{s.unit}</span>
+                </div>
+              )}
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{s.note}</p>
             </div>
           </article>
         ))}

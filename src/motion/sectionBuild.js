@@ -23,9 +23,9 @@ import { matrixReveal } from './matrixBuild';
 const COMMANDS = {
   observability: ['systemctl list-units --type=service', '4 services · all active (running)'],
   pipeline: ['git log --oneline career', '5 steps · HEAD -> next-role'],
-  skills: ['kubectl get pods -n skills', '8 areas · 7 in use · 1 still learning'],
-  pods: ['terraform apply', 'Apply complete! 7 projects added.'],
-  certs: ['cat ~/education.yaml', '1 degree · 1 certification · 1 in progress'],
+  skills: ['kubectl get pods -n skills', '9 areas · 8 in use · 1 still learning'],
+  pods: ['terraform apply', 'Apply complete! 8 projects added.'],
+  certs: ['cat ~/education.yaml', '1 degree · 1 certification · 3 courses'],
   contact: ['ping ayan', 'usually replies within a day'],
 };
 
@@ -33,10 +33,10 @@ const COMMANDS = {
 const GLYPHS = '01ABCDEFGHJKLMNPQRSTUVWXYZ0123456789<>/{}[]$#=+*%&';
 const pick = () => GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
 const rand = (min, max) => min + Math.random() * (max - min);
-const TYPE_MS = 45;
-const DECODE_MS = 1100;
+const TYPE_MS = 28;
+const DECODE_MS = 750;
 const TICK_MS = 70; // ~14 glyph changes a second: readable flicker, not strobing
-const WIPE_MS = 1150;
+const WIPE_MS = 750;
 const MONO = '.font-mono-code, code, pre, kbd';
 const EFFECT_NODES = '.build-cmd, .matrix-build, .build-caret-glyph';
 

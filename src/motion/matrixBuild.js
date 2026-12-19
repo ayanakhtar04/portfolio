@@ -9,7 +9,7 @@
 //
 // One canvas per building card for the glyphs, plus a per-frame staircase
 // clip-path on the card for the columns; both last only while it builds
-// (about 1-2.6s) and are then removed. Glyphs come from a pre-rendered sprite sheet (drawImage, no
+// (about 0.6-1.5s) and are then removed. Glyphs come from a pre-rendered sprite sheet (drawImage, no
 // per-frame text layout), and every building card shares one frame loop.
 
 const CELL = 14; // CSS px per glyph cell, both columns and rows
@@ -87,7 +87,7 @@ const loop = (now) => {
  * maxFall in ms shape the overall pace;
  * onDone runs once when the reveal finishes or is cancelled.
  */
-export const matrixReveal = (card, { dir = 'down', maxDelay = 900, minFall = 1000, maxFall = 1700, onDone } = {}) => {
+export const matrixReveal = (card, { dir = 'down', maxDelay = 450, minFall = 600, maxFall = 1000, onDone } = {}) => {
   const up = dir === 'up';
   // Cover the border box (border included), so no outline shows before a column is written.
   const w = card.offsetWidth;

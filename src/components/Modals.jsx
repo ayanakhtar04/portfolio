@@ -32,16 +32,15 @@ export const ResumeModal = ({ isOpen, onClose }) => {
         <div className="space-y-3 text-sm sm:text-[15px] leading-relaxed p-4 rounded-xl surface-elevated">
           <div>
             <div className="font-bold text-base" style={{ color: 'var(--text-primary)' }}>{state.name}</div>
-            <div style={{ color: 'var(--text-secondary)' }}>DevOps and Cloud Engineer · Udaipur, India</div>
+            <div style={{ color: 'var(--text-secondary)' }}>Junior Cloud and DevOps Engineer · Udaipur, India</div>
           </div>
           <div className="border-t pt-2 space-y-1.5" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-            <div><strong style={{ color: 'var(--text-primary)' }}>Most recent:</strong> Web Developer &amp; Cloud Engineer, Brandskey Creative Studio (June – October 2026)</div>
-            <div><strong style={{ color: 'var(--text-primary)' }}>Before:</strong> Quality Assurance Intern, Websenor (May – June 2026)</div>
+            <div><strong style={{ color: 'var(--text-primary)' }}>Most recent:</strong> Cloud Engineer &amp; Web Developer, Brandskey Creative Studio (June – October 2026)</div>
+            <div><strong style={{ color: 'var(--text-primary)' }}>Before:</strong> Quality Assurance Engineer (Intern), Websenor (May – June 2026)</div>
             <div><strong style={{ color: 'var(--text-primary)' }}>Education:</strong> BCA, Sir Padampat Singhania University (2023 – 2026), CGPA 7.0/10</div>
             <div><strong style={{ color: 'var(--text-primary)' }}>Certified:</strong> Oracle Cloud Infrastructure Foundations Associate (2025)</div>
-            <div><strong style={{ color: 'var(--text-primary)' }}>Preparing:</strong> AWS Certified Solutions Architect – Associate</div>
-            <div><strong style={{ color: 'var(--text-primary)' }}>Core skills:</strong> AWS, Terraform, Docker, ECS/Fargate, GitHub Actions, Jenkins, Linux, Nginx, Python</div>
-            <div><strong style={{ color: 'var(--text-primary)' }}>Languages:</strong> English (professional), Hindi (native) · Can join immediately</div>
+            <div><strong style={{ color: 'var(--text-primary)' }}>Core skills:</strong> AWS, Terraform, Docker, ECS/Fargate, GitHub Actions, Jenkins, Linux, Nginx, Python, TypeScript, Node.js</div>
+            <div><strong style={{ color: 'var(--text-primary)' }}>Languages:</strong> English (professional), Hindi (native) · Available immediately</div>
           </div>
         </div>
 

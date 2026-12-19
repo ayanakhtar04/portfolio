@@ -2,6 +2,13 @@ import React from 'react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { HeroTerminal } from './HeroTerminal';
 
+const STATS = [
+  ['8', 'cloud projects on GitHub'],
+  ['3 tiers', 'S3 storage plan at Brandskey'],
+  ['< 5 min', 'to rebuild a stack with Terraform'],
+  ['OCI', 'Foundations certified'],
+];
+
 export const AnimatedHero = ({ onOpenResume, ready }) => {
   const { state } = usePortfolio();
   const handle = state.github.replace(/^https?:\/\/(www\.)?/, '');
@@ -19,8 +26,18 @@ export const AnimatedHero = ({ onOpenResume, ready }) => {
             <p className="hero-role">I build the infrastructure that gets code to production fast, safely and every time.</p>
 
             <p className="hero-lede">
-              I&rsquo;m a <strong>DevOps &amp; Cloud Engineer</strong> who has automated releases, provisioned AWS with Terraform and shipped containers to ECS and Fargate for live client workloads. My last pipeline cut deployment time from 20 minutes to under 3.
+              I&rsquo;m a <strong>Junior Cloud &amp; DevOps Engineer</strong>. At Brandskey Creative Studio I planned the company&rsquo;s move from hard drives to Amazon S3, and fixed a client&rsquo;s broken production site and CI/CD pipeline. I build with Terraform, Docker, GitHub Actions, ECS on Fargate and Linux.
             </p>
+
+            {/* Proof before promises: four results, all from the résumé. */}
+            <dl className="hero-stats">
+              {STATS.map(([value, label]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className="tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
 
             <p className="hero-status">
               <span className="pulse-dot" style={{ color: 'var(--status-ok)' }} aria-hidden="true" />
